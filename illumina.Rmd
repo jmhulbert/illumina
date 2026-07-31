@@ -22,7 +22,7 @@ library(Biostrings)
 ```
 Identify primers
 ```{r}
-path <- "~/Documents/GitHub/illumina/data"
+path <- "/home/data/Illumina"
 
 Fs <- sort(list.files(path, pattern = "_R1.fastq.gz", full.names = TRUE))
 Rs <- sort(list.files(path, pattern = "_R2.fastq.gz", full.names = TRUE))
@@ -61,7 +61,7 @@ rbind(FWD.ForwardReads = sapply(FWD.orients, primerHits, fn = fnFs.filtN[[1]]), 
 ```
 Remove primers
 ```{r}
-cutadapt <- "/Users/gyokuken/miniforge3/envs/cutadapt/bin/cutadapt"
+cutadapt <- "/opt/apps/modulefiles/Apps/cutadapt/2.10.lua"
 system2(cutadapt, args = "--version")
 
 path.cut <- file.path(path, "cutadapt")
@@ -148,7 +148,7 @@ track
 
 Assign taxonomy
 ```{r}
-unite.ref <- "~/Documents/GitHub/illumina/data/tax/sh_general_release_dynamic_19.02.2025.fasta"
+unite.ref <- "/home/zarina.gallardo/data/tax/sh_general_release_dynamic_19.02.2025.fasta"
 taxa <- assignTaxonomy(seqtab.nochim, unite.ref, multithread = TRUE, tryRC = TRUE)
 ```
 
