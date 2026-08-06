@@ -150,5 +150,7 @@ Assign taxonomy
 ```{r}
 unite.ref <- "/home/zarina.gallardo/data/tax/sh_general_release_dynamic_19.02.2025.fasta"
 taxa <- assignTaxonomy(seqtab.nochim, unite.ref, multithread = TRUE, tryRC = TRUE)
+
+knitr::purl("illumina.Rmd", output= "illumina.R", documentation=1)
 ```
 
